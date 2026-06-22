@@ -1,0 +1,25 @@
+# Source entries that Morphalou does not label as abbreviations or variants.
+# Keep this list narrow and reviewed: do not add a form that has a valid common-word sense.
+bd
+cd
+cf
+pr
+st
+tel
+tv
+vs
+
+# Proper names with no accepted common-word meaning in the intended game lexicon.
+alain
+fabien
+fabienne
+guillaume
+isabelle
+julien
+laurent
+olivier
+patrice
+robert
+calais
+damas
+monaco

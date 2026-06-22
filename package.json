@@ -1,0 +1,14 @@
+{
+  "name": "abcx3-french-morphalou-dictionary",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Strict French game-word-list extractor based on Morphalou 3.1",
+  "type": "module",
+  "scripts": {
+    "download": "sh scripts/download-morphalou.sh",
+    "extract": "bun run extract-morphalou.ts",
+    "build": "bun run download && bun run extract",
+    "test": "bun test"
+  },
+  "license": "LGPLLR"
+}

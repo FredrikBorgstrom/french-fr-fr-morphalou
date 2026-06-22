@@ -1,0 +1,20 @@
+{
+  "source": {
+    "name": "Morphalou 3.1",
+    "license": "LGPL-LR",
+    "sourceFile": "Morphalou3.1_CSV.csv"
+  },
+  "sourceForms": 976571,
+  "acceptedWords": 728073,
+  "denylistEntries": 21,
+  "rejected": {
+    "empty": 0,
+    "uppercase": 3984,
+    "abbreviation": 261,
+    "variant": 9128,
+    "locution": 0,
+    "denylisted": 34,
+    "tooShort": 61,
+    "invalidCharacters": 2322
+  }
+}
