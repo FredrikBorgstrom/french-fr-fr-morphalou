@@ -5,16 +5,69 @@
     "sourceFile": "Morphalou3.1_CSV.csv"
   },
   "sourceForms": 976571,
-  "acceptedWords": 728073,
-  "denylistEntries": 21,
+  "acceptedSourceForms": 960557,
+  "acceptedWords": 727854,
+  "denylistEntries": 55,
+  "policy": {
+    "sourceMarkedAbbreviations": true,
+    "sourceMarkedVariants": true,
+    "unitSymbolFamilies": [
+      "A",
+      "Bq",
+      "C",
+      "cal",
+      "cd",
+      "Ci",
+      "Da",
+      "eV",
+      "F",
+      "g",
+      "G",
+      "Gy",
+      "H",
+      "Hz",
+      "J",
+      "kat",
+      "l",
+      "L",
+      "lm",
+      "lx",
+      "m",
+      "mol",
+      "N",
+      "rad",
+      "s",
+      "S",
+      "sr",
+      "Sv",
+      "T",
+      "V",
+      "VA",
+      "var",
+      "W",
+      "Wb",
+      "Wh",
+      "Ω"
+    ],
+    "vowellessLexicalExceptions": [
+      "crwth",
+      "crwths"
+    ]
+  },
   "rejected": {
     "empty": 0,
-    "uppercase": 3984,
+    "uppercase": 3410,
     "abbreviation": 261,
     "variant": 9128,
     "locution": 0,
-    "denylisted": 34,
-    "tooShort": 61,
-    "invalidCharacters": 2322
+    "unitSymbol": 753,
+    "codeLike": 37,
+    "denylisted": 59,
+    "tooShort": 57,
+    "invalidCharacters": 2309
+  },
+  "output": {
+    "file": "french_fr_fr_morphalou_strict.txt",
+    "sha256": "db34fbd7d840ed31054e42e3fa84b84602f2600b5f15f4cfa56690df419ccb3e"
   }
 }

@@ -1,25 +1,60 @@
-# Source entries that Morphalou does not label as abbreviations or variants.
-# Keep this list narrow and reviewed: do not add a form that has a valid common-word sense.
+# Source entries that Morphalou does not label as abbreviations, variants, or
+# invalid forms. Keep this list narrow: entries with a valid lowercase French
+# reading are retained even when the same spelling can also be a proper name.
 bd
 cd
 cf
+coll
+déc
+dej
+étym
+févr
+fig
+ftp
+gif
+hab
+html
+http
+https
+janv
+jpeg
+jpg
+juil
+laïqu
+linux
+mbar
+msge
+nov
+oct
+pcq
 pr
+prolog
+réf
+robert
+sgml
 st
-tel
+statu
+ssh
+tél
+telnet
 tv
 vs
+wéber
+xml
 
-# Proper names with no accepted common-word meaning in the intended game lexicon.
-alain
-fabien
-fabienne
-guillaume
-isabelle
-julien
-laurent
-olivier
-patrice
-robert
-calais
-damas
-monaco
+# Morphalou imports conversational shortenings as unmarked inflections.
+cm
+km
+mg
+ml
+mm
+msg
+pb
+pbs
+pdt
+qd
+rdv
+ts
+tt
+tte
+ttes
