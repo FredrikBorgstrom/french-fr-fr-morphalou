@@ -7,6 +7,7 @@
   "scripts": {
     "download": "sh scripts/download-morphalou.sh",
     "extract": "bun run extract-morphalou.ts",
+    "audit": "python3 scripts/audit-wordlist.py",
     "build": "bun run download && bun run extract",
     "test": "bun test"
   },

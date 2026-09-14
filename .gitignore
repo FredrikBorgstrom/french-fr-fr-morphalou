@@ -1,2 +1,4 @@
 input/
 .DS_Store
+artifacts/
+__pycache__/

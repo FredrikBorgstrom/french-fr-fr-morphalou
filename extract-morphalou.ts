@@ -12,6 +12,7 @@ const OUTPUT_PATH =
 const AUDIT_PATH =
   process.argv[4] ?? path.join(ROOT_DIR, "output", "audit.json");
 const DENYLIST_PATH = path.join(ROOT_DIR, "denylist.txt");
+const REVIEWS_PATH = path.join(ROOT_DIR, "reviewed-words.json");
 
 const MIN_WORD_LENGTH = 2;
 const VALID_FRENCH_WORD =
@@ -47,11 +48,6 @@ const SI_SYMBOL_PREFIXES = [
 ] as const;
 const MIN_SI_SYMBOL_FAMILY_FORMS = 10;
 
-// French interjections such as brr and psst are legitimate vowelless words.
-// Crwth is the only non-interjection vowelless lexical item in this Morphalou
-// release; it is a documented name for a Welsh stringed instrument.
-const VOWELLESS_LEXICAL_EXCEPTIONS = new Set(["crwth", "crwths"]);
-
 type Lemma = {
   graphie: string;
   category: string;
@@ -65,6 +61,32 @@ type Flexion = {
   form: string;
   number: string;
 };
+
+type SourceOverrides = Map<string, Set<string>>;
+
+export function reviewedSourceOverrides(reviews: {
+  entries: { words: string[]; decision: string; sourceLemmas?: string[] }[];
+}): SourceOverrides {
+  const overrides: SourceOverrides = new Map();
+  for (const entry of reviews.entries) {
+    if (!entry.sourceLemmas) continue;
+    if (entry.decision !== "retain") {
+      throw new Error("Source lemma overrides must be reviewed retention decisions");
+    }
+    for (const word of entry.words) {
+      if (!VALID_FRENCH_WORD.test(word) || word !== word.normalize("NFC")
+          || [...word].length < MIN_WORD_LENGTH) {
+        throw new Error(`Invalid reviewed source word: ${word}`);
+      }
+      for (const lemma of entry.sourceLemmas) {
+        const words = overrides.get(lemma) ?? new Set<string>();
+        words.add(word);
+        overrides.set(lemma, words);
+      }
+    }
+  }
+  return overrides;
+}
 
 type RejectionReason =
   | "empty"
@@ -126,12 +148,10 @@ function unitSymbolForms(lemma: Lemma): Set<string> {
 }
 
 function isCodeLike(form: string, lemma: Lemma): boolean {
+  // Spoken interjections survive the consonant-only filter. CRWTH has no
+  // exception: the reviewed game policy explicitly excludes it and its plural.
   if (lemma.category === "Interjection") return false;
-  const normalized = form.normalize("NFC");
-  return (
-    !FRENCH_VOWEL.test(normalized) &&
-    !VOWELLESS_LEXICAL_EXCEPTIONS.has(normalized)
-  );
+  return !FRENCH_VOWEL.test(form.normalize("NFC"));
 }
 
 function rejectionReason(
@@ -139,29 +159,31 @@ function rejectionReason(
   lemma: Lemma,
   denylist: Set<string>,
   unitSymbols: Set<string>,
+  reviewedLexicalForm: boolean,
 ): RejectionReason | null {
   if (!form) return "empty";
-  if (lemma.subcategory.toLocaleLowerCase("fr-FR") === "abréviation")
+  if (!reviewedLexicalForm && lemma.subcategory.toLocaleLowerCase("fr-FR") === "abréviation")
     return "abbreviation";
   if (
-    lemma.linkedLemmas.toLocaleLowerCase("fr-FR").includes("variante du lemme")
+    !reviewedLexicalForm && lemma.linkedLemmas.toLocaleLowerCase("fr-FR").includes("variante du lemme")
   )
     return "variant";
   if (lemma.locution) return "locution";
   if (unitSymbols.has(form)) return "unitSymbol";
-  if (form !== form.toLocaleLowerCase("fr-FR")) return "uppercase";
+  if (!reviewedLexicalForm && form !== form.toLocaleLowerCase("fr-FR")) return "uppercase";
 
-  const word = form.normalize("NFC");
+  const word = (reviewedLexicalForm ? form.toLocaleLowerCase("fr-FR") : form).normalize("NFC");
   if ([...word].length < MIN_WORD_LENGTH) return "tooShort";
   if (!VALID_FRENCH_WORD.test(word)) return "invalidCharacters";
   if (denylist.has(word)) return "denylisted";
-  if (isCodeLike(word, lemma)) return "codeLike";
+  if (!reviewedLexicalForm && isCodeLike(word, lemma)) return "codeLike";
   return null;
 }
 
 export function extractMorphalou(
   csv: string,
   denylist = new Set<string>(),
+  sourceOverrides: SourceOverrides = new Map(),
 ): ExtractionResult {
   const words = new Set<string>();
   const rejected = createRejectionCounts();
@@ -171,7 +193,12 @@ export function extractMorphalou(
   let acceptedSourceForms = 0;
 
   for (const line of csv.split(/\r?\n/u)) {
-    if (!line || line.startsWith("-") || line.startsWith("GRAPHIE;")) continue;
+    if (
+      !line ||
+      line.startsWith("-") ||
+      line.startsWith("GRAPHIE;") ||
+      line.startsWith("LEMME;")
+    ) continue;
 
     const columns = line.split(";");
     if (columns.length < 18) continue;
@@ -201,14 +228,18 @@ export function extractMorphalou(
     }
 
     for (const { form } of lemma.forms) {
-      const reason = rejectionReason(form, lemma, denylist, symbols);
+      // Case-fold only independently reviewed lexical forms under their exact
+      // source lemma. This keeps CD (disc), not cd (candela) or its prefixes.
+      const word = form.toLocaleLowerCase("fr-FR");
+      const reviewed = sourceOverrides.get(lemma.graphie)?.has(word) ?? false;
+      const reason = rejectionReason(form, lemma, denylist, symbols, reviewed);
       if (reason) {
         rejected[reason]++;
         continue;
       }
 
       acceptedSourceForms++;
-      words.add(form.normalize("NFC"));
+      words.add(reviewed ? word : form);
     }
   }
 
@@ -235,7 +266,8 @@ function parseDenylist(content: string): Set<string> {
 async function main(): Promise<void> {
   const csv = await readFile(SOURCE_PATH, "utf8");
   const denylist = parseDenylist(await readFile(DENYLIST_PATH, "utf8"));
-  const result = extractMorphalou(csv, denylist);
+  const sourceOverrides = reviewedSourceOverrides(JSON.parse(await readFile(REVIEWS_PATH, "utf8")));
+  const result = extractMorphalou(csv, denylist, sourceOverrides);
   const output = `${result.words.join("\n")}\n`;
 
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
@@ -257,7 +289,10 @@ async function main(): Promise<void> {
           sourceMarkedAbbreviations: true,
           sourceMarkedVariants: true,
           unitSymbolFamilies: result.unitSymbolLemmas,
-          vowellessLexicalExceptions: [...VOWELLESS_LEXICAL_EXCEPTIONS].sort(),
+          vowellessLexicalExceptions: [],
+          reviewedSourceLemmas: Object.fromEntries(
+            [...sourceOverrides].map(([lemma, words]) => [lemma, [...words].sort()]),
+          ),
         },
         rejected: result.rejected,
         output: {

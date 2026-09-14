@@ -1,8 +1,6 @@
 # Source entries that Morphalou does not label as abbreviations, variants, or
 # invalid forms. Keep this list narrow: entries with a valid lowercase French
 # reading are retained even when the same spelling can also be a proper name.
-bd
-cd
 cf
 coll
 déc
@@ -11,13 +9,11 @@ dej
 févr
 fig
 ftp
-gif
 hab
 html
 http
 https
 janv
-jpeg
 jpg
 juil
 laïqu
@@ -28,7 +24,6 @@ nov
 oct
 pcq
 pr
-prolog
 réf
 robert
 sgml
@@ -37,7 +32,6 @@ statu
 ssh
 tél
 telnet
-tv
 vs
 wéber
 xml
@@ -58,3 +52,60 @@ ts
 tt
 tte
 ttes
+
+# Reviewed 2026-09-14. Full reasons and evidence: reviewed-words.json.
+# Written-only abbreviations and nonstandard written substitutions.
+avr
+avt
+bibliogr
+bô
+c-à-d
+càd
+ibid
+id
+kdo
+kdos
+univ
+
+# Measurement symbols outside the prefixed unit families.
+oz
+yd
+
+# Elision fragment rather than a standalone word.
+qu
+
+# Multiword expressions accidentally collapsed by upstream source extraction.
+inabsentia
+inabstracto
+inconcreto
+infiocchi
+inglobo
+inpraesentia
+inre
+inrem
+inspecie
+intemporalibus
+interminis
+invitro
+invivo
+
+# Source records with a trailing preposition attached to the headword.
+demi-basà
+mi-tempsà
+
+# Explicit game-vocabulary exclusion requested on 2026-09-14. The instrument
+# name is not an abbreviation, but must not be restored by future extraction.
+crwth
+crwths
+
+# Written-only abbreviations and symbols. Spoken initialisms remain eligible.
+atm
+mél
+méls
+po
+rel
+ua
+
+# Institution name and an imported plural, without a common-word reading.
+éna
+énas

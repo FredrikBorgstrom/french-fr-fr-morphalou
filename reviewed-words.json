@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-09-14",
+  "policy": "Exclude CRWTH and CRWTHS explicitly, as requested on 2026-09-14. Keep valid French lexical words, inflections, and established spoken abbreviations, including initialisms pronounced letter by letter. Pronunciation style alone is never grounds for exclusion. Exclude written-only shorthand, symbols without a lexical reading, malformed forms, and proper names without a common-word reading. Uncertain candidates remain unchanged pending evidence. This is not an official Scrabble list.",
+  "entries": [
+    {
+      "words": ["avr", "bibliogr", "univ"],
+      "decision": "exclude",
+      "reason": "Written abbreviations for April, bibliography/bibliographic, and university. Source imports them as unmarked common nouns rather than marking abbreviations.",
+      "references": ["https://nos-langues.canada.ca/fr/cles-de-la-redaction/abreviations-sigles-et-symboles-liste-alphabetique"]
+    },
+    {
+      "words": ["avt", "bô", "kdo", "kdos"],
+      "decision": "exclude",
+      "reason": "Unmarked Lefff written shortenings or phonetic spellings attached to the ordinary lemmas avant (before), beau (beautiful), and cadeau (gift). Preserve the standard words and their regular inflections.",
+      "references": ["input/Morphalou3.1_CSV.csv:50619", "input/Morphalou3.1_CSV.csv:60022", "input/Morphalou3.1_CSV.csv:84138", "input/Morphalou3.1_CSV.csv:84139", "https://www.cnrtl.fr/definition/beau"]
+    },
+    {
+      "words": ["c-à-d", "càd"],
+      "decision": "exclude",
+      "reason": "Written shorthand attached to the source lemma c'est-à-dire (that is). The independent noun cad (juniper) must remain, even though accent folding maps càd to that spelling.",
+      "references": ["input/Morphalou3.1_CSV.csv:516852", "input/Morphalou3.1_CSV.csv:516854", "https://nos-langues.canada.ca/fr/cles-de-la-redaction/abreviations-sigles-et-symboles-liste-alphabetique"]
+    },
+    {
+      "words": ["id", "ibid"],
+      "decision": "exclude",
+      "reason": "Bibliographic abbreviations of idem (the same) and ibidem (in the same place). Preserve the complete lexical words.",
+      "references": ["https://www.cnrtl.fr/definition/academie9/idem", "https://www.cnrtl.fr/definition/ibidem"]
+    },
+    {
+      "words": ["oz", "yd"],
+      "decision": "exclude",
+      "reason": "Written measurement symbols for ounce and yard, imported as invariable nouns. Preserve spelled-out units.",
+      "references": ["https://ised-isde.canada.ca/site/measurement-canada/en/laws-and-requirements/gen-50-use-trade-units-measurement-defined-weights-and-measures-act"]
+    },
+    {
+      "words": ["qu"],
+      "decision": "exclude",
+      "reason": "Elision fragment of que (relative/interrogative pronoun or conjunction), not an independent word. All three source readings are either attached to que or unclassified.",
+      "references": ["https://www.dictionnaire-academie.fr/article/A9Q0159%2A", "input/Morphalou3.1_CSV.csv:378960", "input/Morphalou3.1_CSV.csv:839835", "input/Morphalou3.1_CSV.csv:940643"]
+    },
+    {
+      "words": ["inabsentia", "inabstracto", "inconcreto", "infiocchi", "inglobo", "inpraesentia", "inre", "inrem", "inspecie", "intemporalibus", "interminis", "invitro", "invivo"],
+      "decision": "exclude",
+      "reason": "Source has collapsed multiword Latin or Italian expressions into single tokens. The reference describes them as locutions and spells them with spaces in usage examples. They are not independent French words; keep ordinary in- words and hyphenated compounds.",
+      "references": ["https://www.cnrtl.fr/definition/inpraesentia", "https://www.cnrtl.fr/definition/academie9/in%20vitro", "https://www.larousse.fr/dictionnaires/francais/in_vitro/44141"]
+    },
+    {
+      "words": ["demi-basà", "mi-tempsà"],
+      "decision": "exclude",
+      "reason": "Malformed source records attach the preposition à to the end of demi-bas and mi-temps; neither source row has a grammatical category. Preserve demi-bas and mi-temps.",
+      "references": ["input/Morphalou3.1_CSV.csv:519810", "input/Morphalou3.1_CSV.csv:541268"]
+    },
+    {
+      "words": ["crwth", "crwths"],
+      "decision": "exclude",
+      "reason": "Explicit game-vocabulary exclusion requested by the user on 2026-09-14, including the plural. The word does name an instrument; this decision must not be represented as evidence that it is an abbreviation or a nonexistent word.",
+      "references": ["https://www.larousse.fr/encyclopedie/musdico/chrotta/167065", "input/Morphalou3.1_CSV.csv:864949"]
+    },
+    {
+      "words": ["rel"],
+      "decision": "exclude",
+      "reason": "Written bibliographic abbreviation for binding/bound, imported as an invariable feminine noun. No independent lexical homonym identified.",
+      "references": ["https://vitrinelinguistique.oqlf.gouv.qc.ca/21792/les-abreviations-et-les-symboles/les-abreviations/listes-dabreviations/liste-dabreviations-courantes", "input/Morphalou3.1_CSV.csv:843144"]
+    },
+    {
+      "words": ["atm", "po", "ua"],
+      "decision": "exclude",
+      "reason": "Written unit symbols for atmosphere, inch, and astronomical unit. Their source records are unmarked invariable nouns; preserve the spelled-out lexical units and the genuine French word au.",
+      "references": ["https://www.dictionnaire-academie.fr/article/A9A2983-A", "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8361589/pouce", "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8420523/unite-astronomique"]
+    },
+    {
+      "words": ["mél", "méls"],
+      "decision": "exclude",
+      "reason": "Written abbreviation for electronic messaging used before an email address, like tél. before a phone number. Exclude its imported plural too; preserve mail and courriel as spoken words.",
+      "references": ["https://www.larousse.fr/dictionnaires/francais/m%C3%A9l/50259", "https://www.dictionnaire-academie.fr/article/A9M1863-A", "input/Morphalou3.1_CSV.csv:853799", "input/Morphalou3.1_CSV.csv:853800"]
+    },
+    {
+      "words": ["tva"],
+      "decision": "retain",
+      "reason": "Established spoken initialism for taxe sur la valeur ajoutée (value-added tax), listed as a feminine noun. Naming the letters T, V, A does not invalidate a spoken word under the clarified policy.",
+      "references": ["https://www.larousse.fr/dictionnaires/college/TVA/41219", "input/Morphalou3.1_CSV.csv:583867"]
+    },
+    {
+      "words": ["éna", "énas"],
+      "decision": "exclude",
+      "reason": "Institutional name for the École nationale d'administration (National School of Administration), and a plural imported from DELA. It is pronounceable but no common-word reading was identified; preserve the common noun énarque.",
+      "references": ["https://www.larousse.fr/dictionnaires/college/ENA/14163", "https://www.larousse.fr/dictionnaires/college/%C3%A9narque/14165", "input/Morphalou3.1_CSV.csv:956156", "input/Morphalou3.1_CSV.csv:956157"]
+    },
+    {
+      "words": ["avant", "beau", "bel", "belle", "beaux", "belles", "cadeau", "cadeaux", "avril", "bibliographie", "université", "idem", "ibidem", "once", "yard", "que", "demi-bas", "mi-temps", "invisible"],
+      "decision": "retain",
+      "reason": "Standard lexical words corresponding to the excluded shorthand; their legitimate source records must survive.",
+      "references": ["input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["cad", "cads", "sept", "art", "vol", "append", "hon", "tel", "calais", "damas", "olivier", "paris", "bordeaux", "rennes", "cannes"],
+      "decision": "retain",
+      "reason": "Legitimate common words, interjections, or grammatical forms that can resemble written abbreviations or proper names. A watchlist match alone must not remove them.",
+      "references": ["https://www.cnrtl.fr/definition/cad", "input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["alu", "max", "resto", "restos", "médoc", "médocs", "intello", "taf", "télé", "hertz", "brr", "psst", "a", "à", "y", "ô"],
+      "decision": "retain",
+      "reason": "Spoken lexical short forms, spelled units, interjections, and approved one-letter words. Length and vowel absence are review signals, not blanket deletion rules.",
+      "references": ["input/Morphalou3.1_CSV.csv", "../_one_letter_words/policy.json"]
+    },
+    {
+      "words": ["nice", "fortran"],
+      "decision": "retain",
+      "reason": "Nice is a historical/regional adjective meaning naive or simple; fortran is a dictionary-listed programming-language noun. Neither is excluded merely for resembling a name or originating as an acronym.",
+      "references": ["https://www.cnrtl.fr/definition/nice", "https://www.larousse.fr/dictionnaires/francais/fortran/34703"]
+    },
+    {
+      "words": ["bd"],
+      "decision": "retain",
+      "sourceLemmas": ["BD", "B.D."],
+      "reason": "Established spoken noun for bande dessinée (comic book). Accept the reviewed uppercase lexical source reading; do not restore the written bd abbreviation under boulevard.",
+      "references": ["https://www.larousse.fr/dictionnaires/junior/BD/1806"]
+    },
+    {
+      "words": ["cd"],
+      "decision": "retain",
+      "sourceLemmas": ["CD"],
+      "reason": "Established spoken noun for compact disc, pronounced letter by letter. Accept only its lexical source lemma; the unrelated candela symbol family stays filtered. Do not invent a plural from an unreviewed source spelling.",
+      "references": ["https://www.larousse.fr/dictionnaires/college/CD/6922"]
+    },
+    {
+      "words": ["dvd"],
+      "decision": "retain",
+      "sourceLemmas": ["DVD"],
+      "reason": "Established spoken noun for digital versatile disc, pronounced letter by letter.",
+      "references": ["https://dictionnaire.lerobert.com/definition/dvd", "https://www.larousse.fr/dictionnaires/college/DVD/13213"]
+    },
+    {
+      "words": ["tv"],
+      "decision": "retain",
+      "sourceLemmas": ["tv", "TV"],
+      "reason": "Dictionary-listed familiar spoken noun for television or a television set. Its source lemmas are distinct from the teravolt symbol under V.",
+      "references": ["https://dictionnaire.lerobert.com/definition/tv"]
+    },
+    {
+      "words": ["hlm"],
+      "decision": "retain",
+      "sourceLemmas": ["HLM"],
+      "reason": "Established spoken noun for habitation à loyer modéré (low-rent housing). Accept the lexical lemma, not the coincident hectolumen symbol under lm.",
+      "references": ["https://www.larousse.fr/dictionnaires/francais/H_L_M_/40118"]
+    },
+    {
+      "words": ["vtt"],
+      "decision": "retain",
+      "sourceLemmas": ["VTT"],
+      "reason": "Established spoken noun for vélo tout-terrain (mountain bike), with the dictionary pronunciation naming the letters individually.",
+      "references": ["https://www.larousse.fr/dictionnaires/college/VTT/42671"]
+    },
+    {
+      "words": ["gif", "jpeg", "prolog"],
+      "decision": "retain",
+      "reason": "Dictionary-listed spoken technical nouns for image formats and a programming language. These were over-filtered by the old denylist; acronym origins do not disqualify them.",
+      "references": ["https://www.larousse.fr/dictionnaires/francais/gif/188132", "https://dictionnaire.lerobert.com/definition/jpeg", "https://www.larousse.fr/dictionnaires/francais/Prolog/64266"]
+    },
+    {
+      "words": ["néol"],
+      "decision": "retain",
+      "reason": "A dictionary-listed photographic developer, pronounced as a word. Its spelling also matches an abbreviation for neologism, which does not invalidate this lexical reading.",
+      "references": ["https://www.cnrtl.fr/definition/n%C3%A9ol"]
+    },
+    {
+      "words": ["ud", "ips", "min"],
+      "decision": "retain",
+      "reason": "Independent lexical readings: ud is a lute-like instrument, ips is a beetle, and min names a group of Chinese languages. Abbreviation and symbol homonyms do not invalidate these readings.",
+      "references": ["https://www.larousse.fr/dictionnaires/francais/ud/80424", "https://www.cordial.fr/dictionnaire/definition/ips.php", "https://lgidf.cnrs.fr/sites/lgidf.cnrs.fr/files/images/AFAR-DANOIS.pdf"]
+    },
+    {
+      "words": ["tep", "cobol", "laser", "radar"],
+      "decision": "retain",
+      "reason": "Established lexical terms pronounced as words despite acronym origins. In particular, Larousse explicitly gives tep the pronunciation [tɛp], rather than spelling its letters.",
+      "references": ["https://www.larousse.fr/dictionnaires/college/tep/39656", "https://www.larousse.fr/dictionnaires/francais/cobol/16789", "input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["au", "atmosphère", "pouce", "mail", "courriel", "énarque", "énarques", "aff"],
+      "decision": "retain",
+      "reason": "Spelled-out words and genuine lexical homonyms that must survive the abbreviation and name exclusions. Aff is an attested slang noun, not merely a clipped written label.",
+      "references": ["input/Morphalou3.1_CSV.csv", "https://www.cnrtl.fr/definition/aff", "https://www.larousse.fr/dictionnaires/college/%C3%A9narque/14165"]
+    },
+    {
+      "words": ["uê", "éée", "flâ", "cte", "pre", "one", "ute"],
+      "decision": "review",
+      "reason": "Odd short source entries with missing form-origin metadata. May be transcription fragments or historical forms; no automatic deletion without identifying the lexical reading.",
+      "references": ["input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["ptit", "ptits", "ptite", "ptites"],
+      "decision": "review",
+      "reason": "Spellings of colloquial spoken petit/petite with a reduced vowel. Historical spoken examples exist, but this exact spelling policy remains unresolved; not classified as written-only abbreviation on present evidence.",
+      "references": ["input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["lille", "monaco", "henri", "roberts", "javascript", "windows"],
+      "decision": "review",
+      "reason": "Names, specialist terms, or lexicalized homonyms need individual meaning checks. Lowercase source spelling and a common-noun tag do not settle the question.",
+      "references": ["input/Morphalou3.1_CSV.csv"]
+    },
+    {
+      "words": ["dogs", "ends", "eyes", "sads", "hots", "tois"],
+      "decision": "review",
+      "reason": "Imported plural or short forms needing a French lexical and inflection check. Preserve pending evidence; some may be legitimate loanwords, technical terms, or language names.",
+      "references": ["input/Morphalou3.1_CSV.csv"]
+    }
+  ]
+}

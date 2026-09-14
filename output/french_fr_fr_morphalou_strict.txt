@@ -48428,7 +48428,6 @@ atloïdien
 atloïdienne
 atloïdiennes
 atloïdiens
-atm
 atma
 âtman
 atmas
@@ -59751,7 +59750,6 @@ avoyez
 avoyiez
 avoyions
 avoyons
-avr
 avril
 avrillé
 avrillée
@@ -59761,7 +59759,6 @@ avrillés
 avrillet
 avrillets
 avrils
-avt
 avua
 avuai
 avuaient
@@ -68761,6 +68758,7 @@ bazooka
 bazookas
 bazou
 bazous
+bd
 bdelloïde
 bdelloïdes
 bdellostome
@@ -72421,7 +72419,6 @@ bibliocar
 bibliocleptomanie
 bibliognosie
 bibliognoste
-bibliogr
 bibliographe
 bibliographes
 bibliographia
@@ -79283,7 +79280,6 @@ blutions
 blutoir
 blutoirs
 blutons
-bô
 boa
 boarmie
 boarmies
@@ -94604,7 +94600,6 @@ byzantinologue
 byzantinologues
 byzantinons
 byzantins
-c-à-d
 c'est-à-dire
 ça
 çà
@@ -95719,7 +95714,6 @@ cacuminale
 cacuminales
 cacuminaux
 cad
-càd
 cadalène
 cadalènes
 cadancha
@@ -108709,6 +108703,7 @@ cayorne
 cayornes
 cazette
 cazettes
+cd
 ce
 céans
 céara
@@ -160962,8 +160957,6 @@ cruzado
 cruzados
 cruzeiro
 cruzeiros
-crwth
-crwths
 cryalgésie
 cryalgésies
 cryanesthésie
@@ -198911,7 +198904,6 @@ demi-aveu
 demi-bague
 demi-bande
 demi-bas
-demi-basà
 demi-bastions
 demi-batterie
 demi-bec
@@ -249708,6 +249700,7 @@ duvetteront
 duvettes
 dux
 duxelles
+dvd
 dyade
 dyades
 dyadique
@@ -273279,7 +273272,6 @@ en-deçà
 en-soi
 en-tête
 en-têtes
-éna
 enaigrir
 énalapril
 énalaprils
@@ -273475,7 +273467,6 @@ enarmonias
 énarrons
 énarthrose
 énarthroses
-énas
 énasa
 énasai
 énasaient
@@ -342463,6 +342454,7 @@ gidiens
 gidiser
 gidisme
 gidiste
+gif
 gifla
 giflable
 giflai
@@ -363841,6 +363833,7 @@ hjelmite
 hjelmites
 hjortsahlite
 hjortsahlites
+hlm
 hm
 hmm
 ho
@@ -372338,7 +372331,6 @@ ibéromaurusiens
 iberus
 ibérus
 ibex
-ibid
 ibidem
 ibijau
 ibijaux
@@ -372619,7 +372611,6 @@ ictérote
 ictidosaurien
 ictidosauriens
 ictus
-id
 idaïte
 idaïtes
 idalie
@@ -376953,8 +376944,6 @@ inabrogeables
 inabrogée
 inabrogées
 inabrogés
-inabsentia
-inabstracto
 inaccentué
 inaccentuée
 inaccentuées
@@ -378461,7 +378450,6 @@ inconciliable
 inconciliablement
 inconciliables
 inconcilié
-inconcreto
 incondensable
 incondensables
 inconditionnalité
@@ -381873,7 +381861,6 @@ infinitive
 infinitives
 infinitude
 infinitudes
-infiocchi
 infirma
 infirmable
 infirmables
@@ -382739,7 +382726,6 @@ ingesta
 ingestif
 ingestion
 ingestions
-inglobo
 inglorieuse
 inglorieusement
 inglorieuses
@@ -383767,7 +383753,6 @@ inoxydables
 inoxyder
 inplano
 inplanos
-inpraesentia
 input
 inputs
 inqualifiable
@@ -383911,10 +383896,8 @@ inratable
 inratables
 inrayable
 inrayables
-inre
 inrectifiable
 inrectifiables
-inrem
 inretrouvable
 insaisi
 insaisissabilité
@@ -384727,7 +384710,6 @@ insoupçonnés
 insoutenable
 insoutenablement
 insoutenables
-inspecie
 inspécifié
 inspécifiée
 inspécifiées
@@ -385994,7 +385976,6 @@ intempestivement
 intempestives
 intempestivité
 intempestivités
-intemporalibus
 intemporalité
 intemporalités
 intemporel
@@ -387464,7 +387445,6 @@ interminable
 interminablement
 interminables
 interminé
-interminis
 interministériel
 interministérielle
 interministérielles
@@ -390561,10 +390541,8 @@ invitez
 invitiez
 invitions
 invitons
-invitro
 invivable
 invivables
-invivo
 invocateur
 invocateurs
 invocation
@@ -396521,6 +396499,7 @@ joyeusetés
 joyeux
 joystick
 joysticks
+jpeg
 ju-jitsu
 jubarte
 jubartes
@@ -398072,8 +398051,6 @@ kazakhs
 kbit
 kchatrya
 kchatryas
-kdo
-kdos
 kéa
 kéas
 kebab
@@ -426908,7 +426885,6 @@ méjugions
 mékhitariste
 mékhitaristes
 mektoub
-mél
 mêla
 mélaconite
 mélaconites
@@ -427590,7 +427566,6 @@ mélotomie
 mélotomies
 mélotrophose
 mélotrophoses
-méls
 meltéigite
 meltéigites
 melting-pot
@@ -432512,7 +432487,6 @@ mi-septembres
 mi-sommeil
 mi-sonore
 mi-temps
-mi-tempsà
 mi-tendre
 mi-versant
 mi-vêtu
@@ -469776,7 +469750,6 @@ oyez
 oyiez
 oyions
 oyons
-oz
 ozalid
 ozalids
 ozène
@@ -503464,7 +503437,6 @@ pneumotyphoïdes
 pneumovirus
 pneus
 pnyx
-po
 poa
 poas
 pocha
@@ -522399,6 +522371,7 @@ prolixes
 prolixité
 prolixités
 prolo
+prolog
 prologue
 prologues
 prolongateur
@@ -529624,7 +529597,6 @@ qin
 qins
 qintar
 qintars
-qu
 qu'en-dira-t-on
 quadra
 quadragénaire
@@ -591741,7 +591713,6 @@ rejugés
 rejugez
 rejugiez
 rejugions
-rel
 relaboura
 relabourai
 relabouraient
@@ -708310,6 +708281,7 @@ tuyautons
 tuyaux
 tuyère
 tuyères
+tv
 tva
 tweed
 tweeds
@@ -708885,7 +708857,6 @@ tzigane
 tziganes
 tzitzit
 tzotzil
-ua
 ubac
 ubacs
 ubérale
@@ -710099,7 +710070,6 @@ unitonal
 unitonale
 unitonales
 unitonaux
-univ
 univalence
 univalences
 univalent
@@ -723750,6 +723720,7 @@ vrombit
 vrombît
 vrombîtes
 vroum
+vtt
 vu
 vue
 vues
@@ -725237,7 +725208,6 @@ yawls
 yaws
 yazici
 yazicis
-yd
 yddisch
 yddish
 yé-yé

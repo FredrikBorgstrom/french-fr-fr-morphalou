@@ -4,10 +4,10 @@
     "license": "LGPL-LR",
     "sourceFile": "Morphalou3.1_CSV.csv"
   },
-  "sourceForms": 976571,
-  "acceptedSourceForms": 960557,
-  "acceptedWords": 727854,
-  "denylistEntries": 55,
+  "sourceForms": 976570,
+  "acceptedSourceForms": 960525,
+  "acceptedWords": 727824,
+  "denylistEntries": 88,
   "policy": {
     "sourceMarkedAbbreviations": true,
     "sourceMarkedVariants": true,
@@ -49,25 +49,48 @@
       "Wh",
       "Ω"
     ],
-    "vowellessLexicalExceptions": [
-      "crwth",
-      "crwths"
-    ]
+    "vowellessLexicalExceptions": [],
+    "reviewedSourceLemmas": {
+      "BD": [
+        "bd"
+      ],
+      "B.D.": [
+        "bd"
+      ],
+      "CD": [
+        "cd"
+      ],
+      "DVD": [
+        "dvd"
+      ],
+      "tv": [
+        "tv"
+      ],
+      "TV": [
+        "tv"
+      ],
+      "HLM": [
+        "hlm"
+      ],
+      "VTT": [
+        "vtt"
+      ]
+    }
   },
   "rejected": {
     "empty": 0,
-    "uppercase": 3410,
-    "abbreviation": 261,
+    "uppercase": 3406,
+    "abbreviation": 257,
     "variant": 9128,
     "locution": 0,
     "unitSymbol": 753,
-    "codeLike": 37,
-    "denylisted": 59,
+    "codeLike": 38,
+    "denylisted": 97,
     "tooShort": 57,
     "invalidCharacters": 2309
   },
   "output": {
     "file": "french_fr_fr_morphalou_strict.txt",
-    "sha256": "db34fbd7d840ed31054e42e3fa84b84602f2600b5f15f4cfa56690df419ccb3e"
+    "sha256": "c9a5ccfb2a288c1266e96baea721c3b6d402363087199e7df2223e953d98a220"
   }
 }
